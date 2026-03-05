@@ -1,0 +1,35 @@
+﻿@model IEnumerable<AppEnvios.Models.Destinatario>
+<h2>Lista de Destinatarios</h2>
+<a asp-action="Create" class="btn btn-primary">Agregar Destinario</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Ciudad</th>
+            <th>Pais</th>
+            <th>Cliente</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var destinatario in Model)
+        {
+            <tr>
+                <td>@destinatario.Nombre</td>
+                <td>@destinatario.Telefono</td>
+                <td>@destinatario.Direccion</td>
+                <td>@destinatario.Ciudad</td>
+                <td>@destinatario.Pais</td>
+                <td>@destinatario.Cliente.Nombre</td>
+
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@destinatario.DestinatarioId">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@destinatario.DestinatarioId">Ver</a>
+                    <a asp-action="Delete" asp-route-id="@destinatario.DestinatarioId">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    </table>
